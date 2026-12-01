@@ -1,6 +1,6 @@
 # Time to Afford
 
-How many hours of work does it take to afford common expenses (rent, gas, and later groceries and dining out) in different U.S. metro areas?
+How many hours of work does it take to afford common expenses (rent, gas, groceries, homeownership, and later dining out) in different U.S. metro areas?
 
 Time to Afford turns prices into hours of work. You can use your own wage, or typical local wages, and see how far that pay goes in each metro.
 
@@ -24,7 +24,7 @@ See [PROJECT.md](PROJECT.md) for current state, decisions, and to-do, and [DATA.
   - **estimated:** derived from a national or regional figure and a published adjustment factor (e.g. a national grocery price scaled by a metro price index)
   - **scenario:** calculated from stated or user-adjustable assumptions (e.g. a mortgage payment at a 20% down payment)
 
-  Estimated and scenario values always carry their method and as-of date and are labeled as such. Scenario values never appear on the map. See [docs/plans/groceries-and-mortgage.md](docs/plans/groceries-and-mortgage.md).
+  Estimated and scenario values always carry their method and as-of date and are labeled as such. Scenario values appear on the map only when their assumptions are fixed and the same in every metro (such as the six-item grocery basket). Scenarios with user-entered inputs, like the mortgage payment, never do. See [docs/plans/groceries-and-mortgage.md](docs/plans/groceries-and-mortgage.md).
 
 ## License
 

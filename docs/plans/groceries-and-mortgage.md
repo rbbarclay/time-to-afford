@@ -1,6 +1,6 @@
 # Plan: Groceries and mortgage costs, with value tiers
 
-Status: accepted, with one open question (section 8). Last updated: 2026-11-09.
+Status: implemented except step 3b (mortgage rate source). Later decisions, including the 2026-11-13 amendment allowing fixed-assumption scenarios on the map and the resolution of the section 8 question, are recorded in PROJECT.md. Last updated: 2026-12-01.
 
 ## 1. Why this plan exists
 
