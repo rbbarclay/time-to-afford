@@ -37,8 +37,8 @@ Each entry follows the checklist in section 10.8 of that plan. **"Checked"** mea
 - **Geography:** only 10 cities: Boston, Chicago, Cleveland, Denver, Houston, Los Angeles, Miami, New York City, San Francisco, Seattle, each mapped to its metro code. EIA's city sampling areas may not match metro boundaries exactly. All other metros are shown as missing; state and regional averages are not used to fill gaps.
 - **Cadence:** monthly (the site uses the latest complete month)
 - **Terms checked by hand 2026-12-01** (project owner's summary, not a direct quote): per EIA's copyright and reuse page (https://www.eia.gov/about/copyrights_reuse.php), U.S. government publications are public domain and EIA data may be used and distributed. Acknowledge EIA as the source with the publication date. Third-party content on EIA's site may be copyrighted and isn't covered. Don't imply EIA endorses the project, and don't present changed figures as EIA's. The API terms (https://www.eia.gov/opendata/terms-of-service.php) allow use subject to unstated access limits. The pipeline uses the XLS download, not the API, so they apply only if a future refresh switches to the API (confirm rate limits first).
-- **Attribution text:** "Source: U.S. Energy Information Administration"
-- **As-of format in data files:** `as_of: "YYYY-MM"`, `reference_period: "Month YYYY (monthly average)"`
+- **Attribution text:** "Source: U.S. Energy Information Administration, released <Month D, YYYY>". The site shows it as "EIA, <data month> (monthly average), released <date>".
+- **As-of format in data files:** `as_of: "YYYY-MM"`, `reference_period: "Month YYYY (monthly average)"`, `released: "YYYY-MM-DD"` (EIA's release date, read from the "Release Date:" row of the workbook's Contents sheet; the build fails if it's missing)
 
 ### Census geography: map positions and state outlines (`pipeline/geo.py`)
 - **Publisher:** U.S. Census Bureau

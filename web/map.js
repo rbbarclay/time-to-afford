@@ -2,7 +2,7 @@
 // Privacy: the wage lives only in this page's memory. Nothing is stored (no cookies,
 // localStorage, or URL parameters) and nothing is sent anywhere.
 import {
-  parseAmount, toHourly, formatDuration, formatMoney, formatGasPrice, GAS_FILL_GALLONS,
+  parseAmount, toHourly, formatDuration, formatMoney, formatGasPrice, gasSourceText, GAS_FILL_GALLONS,
   mapMeasures, mapValues, quantileBreaks, groupOf, boundaryLabels,
 } from "./calc.js";
 import { setTier, tierBadge, fillMethod } from "./ui.js";
@@ -215,7 +215,7 @@ function costText(v, key) {
 function sourceText(key) {
   const s = data.sources;
   if (key.startsWith("rent:")) return `Census ACS, ${s.rent.reference_period}`;
-  if (key === "gas_fill") return `EIA, ${s.gas.reference_period}`;
+  if (key === "gas_fill") return gasSourceText(s.gas);
   if (key === "owner_cost") return `Census ACS, ${s.owner.reference_period}`;
   return `BLS Average Price Data, ${s.groceries.reference_period}; BEA Regional Price Parities, ${s.grocery_estimates.rpp_year}`;
 }

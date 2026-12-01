@@ -71,6 +71,22 @@ export function formatGasPrice(value) {
   return value == null ? "—" : `$${value.toFixed(3)}`;
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+  "September", "October", "November", "December"];
+
+/** "2026-12-01" -> "December 1, 2026". Parsed by hand so the time zone can't shift the day. */
+export function formatIsoDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? "");
+  if (!m || +m[2] < 1 || +m[2] > 12) return null;
+  return `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}`;
+}
+
+/** Gas attribution: EIA asks to be credited with its publication date. */
+export function gasSourceText(gas) {
+  const released = formatIsoDate(gas.released);
+  return `EIA, ${gas.reference_period}` + (released ? `, released ${released}` : "");
+}
+
 // ---------- Mortgage scenario (tier "scenario") ----------
 // Plan: docs/plans/groceries-and-mortgage.md, section 5B. Monthly principal and
 // interest only: property taxes and homeowner's insurance are excluded in v1.

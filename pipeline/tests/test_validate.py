@@ -1,3 +1,5 @@
+import pytest
+
 import validate as v
 
 
@@ -58,6 +60,16 @@ def test_ranges_warn_not_error():
     assert v.check_ranges(wages, rent, gas) == []
     gas["metros"]["35620"]["price_per_gallon"] = ok(12.0)
     assert len(v.check_ranges(wages, rent, gas)) == 1
+
+
+@pytest.mark.parametrize("released, n_errors", [
+    ("2026-11-03", 0), ("2026-11-01", 0), ("2026-10-31", 1), ("11/3/2026", 1), (None, 1),
+])
+def test_gas_released(released, n_errors):
+    _, _, gas = sample()
+    if released is not None:
+        gas["released"] = released
+    assert len(v.check_gas_released(gas)) == n_errors
 
 
 def test_references_match_and_mismatch():

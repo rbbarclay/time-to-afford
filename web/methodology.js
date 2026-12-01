@@ -1,7 +1,7 @@
 // Fills methodology.html with periods, dates, and a worked example from the site data,
 // so the page stays current whenever the data is rebuilt.
 import {
-  computeResults, formatDuration, formatMoney, formatGasPrice, ownerResults, groceryResults,
+  computeResults, formatDuration, formatMoney, formatGasPrice, formatIsoDate, ownerResults, groceryResults,
 } from "./calc.js";
 
 const EXAMPLE_METRO = "35620"; // New York-Newark-Jersey City
@@ -21,6 +21,8 @@ async function init() {
   for (const el of document.querySelectorAll("[data-period]")) {
     el.textContent = s[el.dataset.period]?.reference_period ?? "—";
   }
+  const gasReleased = formatIsoDate(s.gas.released);
+  if (gasReleased) document.querySelector('[data-period="gas"]').textContent += `, released ${gasReleased}`;
   for (const id of ["rpp-year", "rpp-year-2"]) {
     document.getElementById(id).textContent = s.grocery_estimates?.rpp_year ?? "—";
   }

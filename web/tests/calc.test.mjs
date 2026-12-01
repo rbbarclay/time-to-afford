@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseAmount, toHourly, hoursFor, computeResults, formatDuration, formatMoney, formatGasPrice,
-  HOURS_PER_YEAR, GAS_FILL_GALLONS,
+  formatIsoDate, gasSourceText, HOURS_PER_YEAR, GAS_FILL_GALLONS,
 } from "../calc.js";
 
 const ok = (value, extra = {}) => ({ value, status: "ok", ...extra });
@@ -86,6 +86,16 @@ test("formatters", () => {
   assert.equal(formatMoney(83.295, { cents: true }), "$83.30");
   assert.equal(formatGasPrice(5.553), "$5.553");
   assert.equal(formatGasPrice(null), "—");
+});
+
+test("formatIsoDate and gasSourceText", () => {
+  assert.equal(formatIsoDate("2026-12-01"), "December 1, 2026");
+  assert.equal(formatIsoDate("2026-13-01"), null);
+  assert.equal(formatIsoDate(undefined), null);
+  const gas = { reference_period: "November 2026 (monthly average)" };
+  assert.equal(gasSourceText(gas), "EIA, November 2026 (monthly average)");
+  assert.equal(gasSourceText({ ...gas, released: "2026-12-01" }),
+    "EIA, November 2026 (monthly average), released December 1, 2026");
 });
 
 // ---------- mortgage scenario ----------

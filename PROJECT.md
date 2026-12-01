@@ -63,6 +63,7 @@ Show how many hours of work it takes to afford common expenses in each U.S. metr
 - **Local wage:** the **median** hourly wage is the default for hours calculations. The mean is stored but not the default.
 - **Front end:** plain HTML, CSS and JavaScript with no framework, build step or npm packages. Calculations live in `web/calc.js`, tested with Node's built-in test runner. The site loads one file, `web/data/metros.json`.
 - **Before a wage is entered:** the page shows hours at the selected metro's median wage, clearly labeled. Entering your own wage (hourly, or annual ÷ 2,080) replaces it.
+- **Gas attribution (decided 2026-12-01):** wherever gas has a source line (main page card, map detail panel, methodology sources table), it shows EIA's release date as well as the data month, e.g. "EIA, November 2026 (monthly average), released December 1, 2026", because EIA's reuse terms ask for the publication date. `gas.py` reads the date from the workbook and `validate.py` requires it.
 - **Gas display:** both hours for 1 gallon and hours for a 15-gallon fill-up. Both amounts are fixed for now.
 - **Hosting:** GitHub Pages via a GitHub Actions workflow that publishes `web/`. A move to Vercel may come later, so `web/` stays plain static files with relative links and nothing specific to GitHub; only the deploy workflow would change.
 - **Wage input safety:** the wage field has no `name` and isn't inside a `<form>`, so it can't be submitted or end up in a URL. Nothing is written to cookies or localStorage, and the page has no analytics.
@@ -112,7 +113,7 @@ Show how many hours of work it takes to afford common expenses in each U.S. metr
 - [x] 6. Front end: tier badges, method tooltips, scenario panel; grocery item estimates and basket total (scenario) in the detail panel. The map's grocery item selector is built with the map feature.
 - [x] Methodology page: explain value tiers; state that property taxes and homeowner's insurance are excluded from the mortgage scenario; rewrite "never estimated or filled in" when the first estimated values ship (the live page is unchanged until then).
 - [x] Verify the terms still marked UNVERIFIED in DATA.md (EIA reuse page checked by hand 2026-12-01). USDA terms checked by hand 2026-11-13.
-- [ ] Decide whether gas attribution should show EIA's publication date as well as the data month (EIA asks for the publication date).
+- [x] Show EIA's release date in gas attribution, as well as the data month (decided and done 2026-12-01).
 
 ## Open questions
 

@@ -230,6 +230,19 @@ def check_alignment(wages: dict, rent: dict, gas: dict, owner: dict | None = Non
     return errors
 
 
+def check_gas_released(gas: dict) -> list[str]:
+    """EIA's release date must be a real date after the end of the data month."""
+    try:
+        released = dt.date.fromisoformat(gas.get("released") or "")
+        month = dt.datetime.strptime(gas["as_of"], "%Y-%m").date()
+    except (KeyError, ValueError):
+        return [f"gas: missing or invalid released date {gas.get('released')!r}"]
+    next_month = (month.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+    if released < next_month:
+        return [f"gas: released {released} is before the end of the data month {gas['as_of']}"]
+    return []
+
+
 def check_ranges(wages: dict, rent: dict, gas: dict, owner: dict | None = None) -> list[str]:
     warnings = []
 
@@ -492,6 +505,7 @@ def main(argv=None) -> int:
     errors = (check_structure("wages", wages, ["hourly_median", "hourly_mean", "employment"])
               + check_structure("rent", rent, list(RENT_KEYS))
               + check_structure("gas", gas, ["price_per_gallon"])
+              + check_gas_released(gas)
               + check_alignment(wages, rent, gas, owner))
     if owner is not None:
         errors += check_structure("owner", owner, list(OWNER_KEYS))

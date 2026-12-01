@@ -2,7 +2,7 @@
 // Privacy: the wage and the mortgage inputs live only in this page's memory. Nothing is
 // stored (no cookies, localStorage, or URL parameters) and nothing is sent anywhere.
 import {
-  parseAmount, toHourly, computeResults, formatDuration, formatMoney, formatGasPrice,
+  parseAmount, toHourly, computeResults, formatDuration, formatMoney, formatGasPrice, gasSourceText,
   ownerResults, groceryResults, basketScenario, parseRatePercent, mortgageScenario, MORTGAGE_DEFAULTS,
 } from "./calc.js";
 import { setTier, tierBadge, fillMethod } from "./ui.js";
@@ -148,7 +148,7 @@ function renderGas(r, s, metro) {
       `${formatGasPrice(r.gasGallon.cost)}/gallon · ${formatMoney(r.gasFill.cost, { cents: true })} for 15 gallons`;
   }
   renderMethod("gas-method", [metro.gas.method]);
-  $("gas-source").textContent = `EIA, ${s.gas.reference_period}`;
+  $("gas-source").textContent = gasSourceText(s.gas);
 }
 
 // ---------- groceries ----------

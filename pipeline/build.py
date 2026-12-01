@@ -31,7 +31,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT_PATH = ROOT / "web" / "data" / "metros.json"
 
-SOURCE_FIELDS = ("source", "source_url", "reference_period", "as_of", "basis", "attribution", "coverage_note")
+SOURCE_FIELDS = ("source", "source_url", "reference_period", "as_of", "released", "basis", "attribution",
+                 "coverage_note")
 NOT_COVERED = {"value": None, "status": "not_covered"}
 
 

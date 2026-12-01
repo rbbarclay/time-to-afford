@@ -72,6 +72,20 @@ def find_cities_sheet(path: Path) -> pd.DataFrame:
     raise ValueError(f"No 'Cities' sheet found in {path.name}")
 
 
+def find_release_date(path: Path) -> dt.date:
+    """EIA's release date, from the 'Release Date:' row of the Contents sheet."""
+    grid = pd.read_excel(path, sheet_name="Contents", header=None, engine="calamine")
+    for _, row in grid.iterrows():
+        cells = [c for c in row.tolist() if not (c is None or (isinstance(c, float) and pd.isna(c)))]
+        for i, c in enumerate(cells[:-1]):
+            if str(c).strip() == "Release Date:":
+                released = pd.to_datetime(cells[i + 1], errors="coerce", format="mixed")
+                if pd.isna(released):
+                    raise ValueError(f"Unreadable release date {cells[i + 1]!r} in {path.name}")
+                return released.date()
+    raise ValueError(f"No 'Release Date:' found in the Contents sheet of {path.name}")
+
+
 def extract_latest(grid: pd.DataFrame) -> tuple[dt.date, dict]:
     """Grid layout: row 1 = series codes, row 2 = names, rows 3+ = date | values."""
     codes = [str(c).strip() for c in grid.iloc[1].tolist()]
@@ -114,12 +128,13 @@ def build_methods(month: dt.date) -> dict:
     }
 
 
-def build_output(metros: dict, month: dt.date, retrieved: dt.date) -> dict:
+def build_output(metros: dict, month: dt.date, retrieved: dt.date, released: dt.date) -> dict:
     return {
         "source": "U.S. Energy Information Administration (EIA), Gasoline and Diesel Fuel Update",
         "source_url": SOURCE_PAGE,
         "reference_period": month.strftime("%B %Y") + " (monthly average)",
         "as_of": month.strftime("%Y-%m"),
+        "released": released.isoformat(),
         "retrieved": retrieved.isoformat(),
         "basis": "Retail price of regular gasoline (all formulations), dollars per gallon, including taxes",
         "coverage_note": "EIA publishes city prices for only 10 areas; EIA's city sampling areas may not match "
@@ -156,12 +171,13 @@ def main(argv=None) -> int:
     month, metros = extract_latest(find_cities_sheet(path))
     # A local file keeps the date it was downloaded, not today's date.
     retrieved = dt.date.fromtimestamp(path.stat().st_mtime) if args.file else dt.date.today()
-    out = build_output(metros, month, retrieved)
+    out = build_output(metros, month, retrieved, find_release_date(path))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
     ok = sum(m["price_per_gallon"]["status"] == "ok" for m in metros.values())
-    print(f"Wrote {len(metros)} metros ({ok} with prices, {out['reference_period']}) to {args.out}")
+    print(f"Wrote {len(metros)} metros ({ok} with prices, {out['reference_period']}, "
+          f"released {out['released']}) to {args.out}")
     return 0
 
 
