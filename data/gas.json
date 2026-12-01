@@ -1,9 +1,10 @@
 {
   "source": "U.S. Energy Information Administration (EIA), Gasoline and Diesel Fuel Update",
   "source_url": "https://www.eia.gov/dnav/pet/pet_pri_gnd_a_epmr_pte_dpgal_m.htm",
-  "reference_period": "October 2026 (monthly average)",
-  "as_of": "2026-10",
-  "retrieved": "2026-11-08",
+  "reference_period": "November 2026 (monthly average)",
+  "as_of": "2026-11",
+  "released": "2026-12-01",
+  "retrieved": "2026-12-01",
   "basis": "Retail price of regular gasoline (all formulations), dollars per gallon, including taxes",
   "coverage_note": "EIA publishes city prices for only 10 areas; EIA's city sampling areas may not match metro (CBSA) boundaries exactly. All other metros have no gas data.",
   "attribution": "Source: U.S. Energy Information Administration",
@@ -18,7 +19,7 @@
           "series": "EMM_EPMR_PTE_YBOS_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_16980": {
       "description": "EIA monthly average retail price of regular gasoline for Chicago (EIA city area mapped to this metro)",
@@ -30,7 +31,7 @@
           "series": "EMM_EPMR_PTE_YORD_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_17410": {
       "description": "EIA monthly average retail price of regular gasoline for Cleveland, OH (EIA city area mapped to this metro)",
@@ -42,7 +43,7 @@
           "series": "EMM_EPMR_PTE_YCLE_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_19740": {
       "description": "EIA monthly average retail price of regular gasoline for Denver (EIA city area mapped to this metro)",
@@ -54,7 +55,7 @@
           "series": "EMM_EPMR_PTE_YDEN_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_26420": {
       "description": "EIA monthly average retail price of regular gasoline for Houston (EIA city area mapped to this metro)",
@@ -66,7 +67,7 @@
           "series": "EMM_EPMR_PTE_Y44HO_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_31080": {
       "description": "EIA monthly average retail price of regular gasoline for Los Angeles (EIA city area mapped to this metro)",
@@ -78,7 +79,7 @@
           "series": "EMM_EPMR_PTE_Y05LA_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_33100": {
       "description": "EIA monthly average retail price of regular gasoline for Miami, FL (EIA city area mapped to this metro)",
@@ -90,7 +91,7 @@
           "series": "EMM_EPMR_PTE_YMIA_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_35620": {
       "description": "EIA monthly average retail price of regular gasoline for New York City (EIA city area mapped to this metro)",
@@ -102,7 +103,7 @@
           "series": "EMM_EPMR_PTE_Y35NY_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_41860": {
       "description": "EIA monthly average retail price of regular gasoline for San Francisco (EIA city area mapped to this metro)",
@@ -114,7 +115,7 @@
           "series": "EMM_EPMR_PTE_Y05SF_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     },
     "eia_gas_42660": {
       "description": "EIA monthly average retail price of regular gasoline for Seattle, WA (EIA city area mapped to this metro)",
@@ -126,7 +127,7 @@
           "series": "EMM_EPMR_PTE_Y48SE_DPG"
         }
       ],
-      "as_of": "2026-10"
+      "as_of": "2026-11"
     }
   },
   "metros": {
@@ -134,7 +135,7 @@
       "eia_area": "Boston, MA",
       "eia_series": "EMM_EPMR_PTE_YBOS_DPG",
       "price_per_gallon": {
-        "value": 4.266,
+        "value": 3.877,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_14460"
@@ -144,7 +145,7 @@
       "eia_area": "Chicago",
       "eia_series": "EMM_EPMR_PTE_YORD_DPG",
       "price_per_gallon": {
-        "value": 4.733,
+        "value": 4.205,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_16980"
@@ -154,7 +155,7 @@
       "eia_area": "Cleveland, OH",
       "eia_series": "EMM_EPMR_PTE_YCLE_DPG",
       "price_per_gallon": {
-        "value": 4.029,
+        "value": 3.462,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_17410"
@@ -164,7 +165,7 @@
       "eia_area": "Denver",
       "eia_series": "EMM_EPMR_PTE_YDEN_DPG",
       "price_per_gallon": {
-        "value": 4.196,
+        "value": 3.417,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_19740"
@@ -174,7 +175,7 @@
       "eia_area": "Houston",
       "eia_series": "EMM_EPMR_PTE_Y44HO_DPG",
       "price_per_gallon": {
-        "value": 3.747,
+        "value": 3.312,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_26420"
@@ -184,7 +185,7 @@
       "eia_area": "Los Angeles",
       "eia_series": "EMM_EPMR_PTE_Y05LA_DPG",
       "price_per_gallon": {
-        "value": 6.049,
+        "value": 5.404,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_31080"
@@ -194,7 +195,7 @@
       "eia_area": "Miami, FL",
       "eia_series": "EMM_EPMR_PTE_YMIA_DPG",
       "price_per_gallon": {
-        "value": 4.076,
+        "value": 3.628,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_33100"
@@ -204,7 +205,7 @@
       "eia_area": "New York City",
       "eia_series": "EMM_EPMR_PTE_Y35NY_DPG",
       "price_per_gallon": {
-        "value": 4.27,
+        "value": 3.922,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_35620"
@@ -214,7 +215,7 @@
       "eia_area": "San Francisco",
       "eia_series": "EMM_EPMR_PTE_Y05SF_DPG",
       "price_per_gallon": {
-        "value": 6.079,
+        "value": 5.385,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_41860"
@@ -224,7 +225,7 @@
       "eia_area": "Seattle, WA",
       "eia_series": "EMM_EPMR_PTE_Y48SE_DPG",
       "price_per_gallon": {
-        "value": 5.553,
+        "value": 4.933,
         "status": "ok",
         "tier": "observed",
         "method": "eia_gas_42660"
